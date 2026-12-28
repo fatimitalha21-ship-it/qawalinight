@@ -1,5 +1,5 @@
 (()=>{
- const admin=/^\/admin(?:\.html|\/)?$/.test(location.pathname);
+ const admin=/\/admin(?:\.html|\/)?$/.test(location.pathname);
  const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  const dock=document.createElement('nav');dock.id='appDock';dock.setAttribute('aria-label','App navigation');
  const icons=[
@@ -10,7 +10,7 @@
  ['Admin','admin','M5 10 H19 V21 H5 Z M8 10V7 A4 4 0 0 1 16 7V10 M12 14V17']
  ];
  for(const [name,id,path] of icons){
-  const a=document.createElement('a');a.href=id==='admin'?'/admin.html':(admin?'/':'')+'#'+id;
+  const a=document.createElement('a');a.href=id==='admin'?'./admin.html':(admin?'./':'')+'#'+id;
   a.dataset.page=id;a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name;
   a.onclick=()=>document.querySelector('#navlinks')?.classList.remove('open');
   dock.append(a);
@@ -37,5 +37,5 @@
  install.hidden=!!installed();
  install.onclick=async()=>{if(!event){help.showModal();return}try{await event.prompt();await event.userChoice}catch{help.showModal()}finally{event=null}};
  addEventListener('appinstalled',()=>{install.hidden=true;event=null});
- if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('/sw.js').catch(console.warn);
+ if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 })();
