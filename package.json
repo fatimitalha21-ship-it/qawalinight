@@ -1,8 +1,0 @@
-{
-  "name": "best-qawali-night-edgeone",
-  "private": true,
-  "version": "1.0.0",
-  "dependencies": {
-    "@edgeone/pages-blob": "latest"
-  }
-}

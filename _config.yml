@@ -1,0 +1,5 @@
+exclude:
+  - START-HERE.txt
+  - uploads/README.txt
+include:
+  - manifest.webmanifest

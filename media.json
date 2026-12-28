@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{% assign first_item = true %}
+{% for file in site.static_files %}
+{% assign folder = file.path | slice: 0, 9 %}
+{% if folder == "/uploads/" %}
+{% unless first_item %},{% endunless %}
+{"name":{{ file.name | jsonify }},"date":{{ file.modified_time | date_to_xmlschema | jsonify }}}
+{% assign first_item = false %}
+{% endif %}
+{% endfor %}
+]
