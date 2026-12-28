@@ -1,0 +1,21 @@
+ASAD HAYAT KHAN | Deployment notes
+
+Use a private GitHub repository. Deploy the repository root through EdgeOne Makers with Edge Functions and Blob enabled. GitHub Pages alone cannot run this API. To retain previous posts, update the existing project with its original best-qawali-media store. Back up the existing project first. Do not serve this note, the function sources or any secrets as static files.
+
+Set server environment variables before deployment
+ADMIN_PASSWORD    New unique initial password of at least 12 characters
+SESSION_SECRET    Independent random secret of at least 32 characters
+Username          admin
+
+Previously saved password hashes take precedence. Rotate the password from /admin.html and change SESSION_SECRET to invalidate existing sessions. Remove any publicly hosted old setup notes. Keep secrets out of commits. Apply rate limiting to /api/login.
+
+Connect bestqawwaliinlahore.site in the hosting dashboard. Use the DNS records returned by that project. Verify TLS, redirect www and the old host to the primary URL where supported. Confirm the canonical URL before indexing. Verify the domain in Search Console, submit https://bestqawwaliinlahore.site/sitemap.xml and inspect the home page. Verify the original booking number, external video links and profile URLs with the artist.
+
+Media
+Test a photo and an MP4 with captions, reload from another device and test seeking and deletion. The browser sends 8 MiB parts via signed PUT and retries failed transfers twice. Enable cross-origin PUT and Content-Type for the deployed origin if needed. The app caps each file at 2 GiB. Storage, quotas, function streaming limits and browser codec support still apply. Prefer MP4 with H.264/AAC. Keep the tab open. Avoid simultaneous uploads or deletes across devices because the index is shared. Clean up abandoned parts in storage after verifying they are unreferenced.
+
+Optional social integration
+Manual caption copy and media download work without social credentials. Automatic scheduling requires a separate publishing service with authorized channel accounts. No publishing service or accounts are included. Set PUBLISHER_URL to its HTTPS adapter endpoint and PUBLISHER_TOKEN to a private bearer token only after configuration. The endpoint must accept POST JSON with channel, publishAt (UTC ISO timestamp), title, caption, mediaUrl and mimeType. Respect Idempotency-Key per post and channel. Require authentication and return a 2xx JSON response with status "scheduled" and jobId only after persisting the job. The service must handle delivery and retries. Confirm final status there. Keep website media available until delivery. Cancel jobs in that service separately. Test privately before production.
+
+Mobile app
+Publish the whole project at the root of one HTTPS origin. Serve /sw.js as JavaScript, /manifest.webmanifest as application/manifest+json, and the icons as PNG. Exclude /api/* and /admin.html from CDN caching. Open the live site in Android Chrome, then select Install App in the footer or use the Chrome menu. For iPhone use Safari's Share menu and Add to Home Screen. The same install contains public pages and the protected Admin tab. An internet connection is required for authentication, uploads, new content and online clips. Test installation and offline re-opening on the final domain. Increment the service worker cache version when changing bundled assets.

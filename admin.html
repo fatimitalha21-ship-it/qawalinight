@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17351f"><title>Admin Portal | Best Qawwali Night in Lahore</title>
+<style>
+:root{--g:#17351f;--gold:#d9ae4f;--ink:#26331f;--muted:#77715f;--line:#e6dcc4;--red:#a33d32}*{box-sizing:border-box}body{margin:0;background:#f5f0e3;color:var(--ink);font:15px Arial,sans-serif}.top{background:linear-gradient(110deg,#142b17,#31562b);color:#fff4d8;padding:20px max(20px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:3px solid var(--gold)}.brand{font:bold 23px Georgia}.brand small{display:block;font:bold 10px Arial;letter-spacing:2px;color:#f3d88f;margin-top:5px}.top a{color:#f5dc9d;text-decoration:none;font-weight:bold}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.card{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px #24371c08}.login{max-width:420px;margin:70px auto}.hidden{display:none!important}h1,h2{font-family:Georgia,serif;margin:0 0 10px}h1{font-size:30px}h2{font-size:22px}.muted,.hint{color:var(--muted);line-height:1.6}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:bold}.field input,.field textarea{width:100%;border:1px solid #d9d1bf;border-radius:9px;padding:12px;font:inherit;background:#fff}.field textarea{min-height:80px}.btn{border:0;border-radius:24px;padding:12px 19px;background:linear-gradient(130deg,#f1d181,#c18c32);color:#24351d;font-weight:bold;cursor:pointer}.btn.dark{background:var(--g);color:#fff5d9}.btn.ghost{background:white;border:1px solid var(--line)}.btn:disabled{opacity:.5}.error{color:var(--red);font-size:13px;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.notice{background:#f7f0db;border-left:3px solid var(--gold);padding:13px;border-radius:7px;font-size:13px;line-height:1.6;margin:14px 0}.item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}.thumb{width:72px;height:62px;object-fit:cover;border-radius:8px;background:#eee}.meta{flex:1;min-width:0}.meta b{display:block;overflow-wrap:anywhere}.meta small{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.msg{font-size:13px;line-height:1.5;margin-top:12px;white-space:pre-line}.socialgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.social{border:1px solid var(--line);border-radius:12px;padding:14px}.social span{display:block;font-size:11px;color:#9a5b1a;margin-top:5px;font-weight:bold}@media(max-width:700px){.grid{grid-template-columns:1fr}.top{padding:17px}.wrap{margin:18px auto}.card{padding:17px}.socialgrid{grid-template-columns:1fr}}
+.meta{overflow-wrap:anywhere}.meta button,.meta a{display:inline-block;background:#f7f3e8;padding:9px;border:1px solid #ded6bb;border-radius:8px;margin:5px 5px 0 0;cursor:pointer;color:#18331d}.meta button:disabled{opacity:.7}@media(max-width:580px){.item{flex-wrap:wrap}.meta{min-width:55%}.item>.btn{margin-left:auto}}</style><link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Asad Qawwali">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head><body>
+<header class="top"><div class="brand">ASAD HAYAT KHAN<small>BEST QAWWALI NIGHT IN LAHORE - ADMIN</small></div><a href="/">View Website</a></header>
+<main class="wrap">
+<section class="card login" id="loginBox"><h1>Admin Login</h1><p class="muted">Sign in to upload photos and videos to your website.</p><form id="loginForm"><div class="field"><label>Username</label><input name="username" value="admin" autocomplete="username" required></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required></div><button class="btn dark" id="loginBtn">Sign in</button><div class="error" id="loginError"></div></form><p class="hint">Use your private administrator credentials.</p></section>
+<section id="dashboard" class="hidden"><div class="row" style="margin-bottom:16px"><div><h1>Website Admin</h1><div class="muted">Upload once - your media appears on the public website.</div></div><button class="btn ghost" id="logoutBtn">Log out</button></div>
+<div class="grid"><div>
+<section class="card"><h2>Upload Photo or Video</h2><p class="muted">Choose one image or video. It will be saved to EdgeOne storage and shown on your website.</p><form id="uploadForm"><div class="field"><label>Choose Image / Video (up to 2 GiB, subject to available storage)</label><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required></div><div class="field"><label>Title</label><input name="title" maxlength="150" placeholder="e.g. Live Qawwali at Lahore"></div><div class="field"><label>Caption (optional)</label><textarea name="caption" maxlength="1200" placeholder="Write a short description"></textarea></div><button class="btn dark" id="uploadBtn">Upload to Website</button><progress hidden max="100" id="meter" style="width:100%;accent-color:#285629"></progress><div class="msg" role="status" id="uploadMsg"></div></form><div class="notice">Your caption appears with the photo in Gallery or the video in Live Performances. Keep this tab open until publishing finishes.</div></section>
+<section class="card"><h2>Change Admin Password</h2><form id="passwordForm"><div class="field"><label>Current Password</label><input name="current" type="password" required></div><div class="field"><label>New Password (minimum 8 characters)</label><input name="next" type="password" minlength="8" required></div><button class="btn ghost">Update Password</button><div class="msg" id="passwordMsg"></div></form></section>
+<section class="card"><h2>Social publishing</h2><p class="muted">YouTube · Facebook · Instagram</p><div class="notice" id="connection">Checking connection…</div><p>Website uploads publish independently. Scheduling is optional. YouTube accepts videos here.</p></section>
+</div><section class="card"><div class="row"><h2>Uploaded Media</h2><button class="btn ghost" id="refreshBtn">Refresh</button></div><div id="mediaList"><p class="muted">Loading...</p></div></section></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let isLogged=false;
+async function api(path,options={}){const r=await fetch('/api/'+path,options);let d={};try{d=await r.json()}catch(e){throw Error("Website backend unavailable. Check deployment.")}if(!r.ok)throw new Error(d.error||'Request failed');return d}
+function showDash(on){$('loginBox').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);isLogged=on;if(on)loadMedia()}
+async function check(){try{const d=await api('me');showDash(d.authenticated)}catch(e){showDash(false)}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;$('loginBtn').disabled=true;$('loginError').textContent='';const fd=new FormData(form);try{await api('login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:fd.get('username'),password:fd.get('password')})});form.reset();showDash(true)}catch(err){$('loginError').textContent=err.message}finally{$('loginBtn').disabled=false}});
+$('logoutBtn').onclick=async()=>{try{await api('logout',{method:'POST'})}catch(e){}showDash(false)};
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);$('passwordMsg').textContent='Updating...';try{await api('change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:fd.get('current'),next:fd.get('next')})});form.reset();$('passwordMsg').textContent='Password updated. Please remember your new password.'}catch(err){$('passwordMsg').textContent=err.message}});
+$('refreshBtn').onclick=loadMedia;
+const post=(path,data)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+function put(url,blob,update){
+ return new Promise((resolve,reject)=>{
+  const req=new XMLHttpRequest();
+  req.open('PUT',url);req.setRequestHeader('Content-Type',blob.type);
+  req.upload.onprogress=e=>update(e.loaded);
+  req.onerror=req.ontimeout=()=>reject(Error('Connection interrupted. Please retry.'));
+  req.timeout=900000;
+  req.onload=()=>req.status>=200&&req.status<300?resolve():reject(Error('Storage rejected this upload ('+req.status+').'));
+  req.send(blob);
+ });
+}
+$('uploadForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,fd=new FormData(form),file=fd.get('file'),msg=$('uploadMsg'),meter=$('meter');
+ if(!file?.size||file.size>2*1024**3){msg.textContent='Choose a non-empty file up to 2 GiB.';return}
+ $('uploadBtn').disabled=true;meter.hidden=false;meter.value=0;msg.textContent='Preparing upload…';
+ const started=performance.now(),chunk=8*1024**2;let key;
+ try{
+  for(let part=0,offset=0;offset<file.size;part++,offset+=chunk){
+   const signed=await post('upload-url',{key,part,contentType:file.type,size:file.size});key=signed.key;
+   const blob=file.slice(offset,offset+chunk,file.type);
+   for(let attempt=0; ;attempt++){
+    try{await put(signed.url,blob,loaded=>{
+     const done=offset+loaded,rate=done/Math.max(.1,(performance.now()-started)/1000);
+     meter.value=100*done/file.size;
+     msg.textContent=Math.floor(meter.value)+'% · '+(rate/1048576).toFixed(2)+' MiB/s · '+Math.ceil((file.size-done)/rate)+'s estimated remaining';
+    });break}catch(err){if(attempt>=2)throw err;msg.textContent='Retrying part '+(part+1)+'…'}
+   }
+  }
+  msg.textContent='Publishing to website…';
+  await post('register',{key,title:fd.get('title'),caption:fd.get('caption'),mimeType:file.type,size:file.size});
+  msg.textContent='Published on the website.';form.reset();await loadMedia();
+ }catch(err){msg.textContent=err.message}finally{meter.hidden=true;$('uploadBtn').disabled=false}
+});
+async function loadMedia(){if(!isLogged)return;try{const d=await api('media-admin');$('connection').textContent=d.connected?'Choose a channel below to request publication four days from now. Check delivery in the publishing service.':'No publishing service connected. Use Copy caption and Download to post manually. Nothing is queued.';
+const rows=d.items||[];const box=$('mediaList');box.innerHTML='';if(!rows.length){box.innerHTML='<p class="muted">No uploads yet.</p>';return}rows.forEach(m=>{const item=document.createElement('div');item.className='item';const thumb=m.kind==='image'?document.createElement('img'):document.createElement('video');thumb.className='thumb';thumb.src=m.url;if(m.kind==='video'){thumb.muted=true;thumb.playsInline=true}const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent=m.title||'Untitled';const sm=document.createElement('small');sm.textContent=(m.kind==='image'?'Image':'Video')+' - '+new Date(m.createdAt).toLocaleDateString();meta.append(b,sm);
+const desc=document.createElement('p');desc.textContent=m.caption;meta.append(desc);
+const dl=document.createElement('a');dl.href=m.url;dl.download=m.key.split('/').pop();dl.textContent='Download';meta.append(dl);
+const copy=document.createElement('button');copy.textContent='Copy caption';copy.onclick=async()=>{try{await navigator.clipboard.writeText(m.caption||m.title);copy.textContent='Copied'}catch{copy.textContent='Select caption above'}};meta.append(copy);
+if(d.connected)for(const channel of ['YouTube','Instagram','Facebook']){
+ if(channel==='YouTube'&&m.kind==='image')continue;
+ const btn=document.createElement('button'),job=m.jobs?.find(x=>x.channel===channel);
+ btn.textContent=job?channel+' · '+(Date.parse(job.publishAt)>Date.now()?'Scheduled for ':'Check delivery for ')+new Date(job.publishAt).toLocaleString():'Schedule '+channel+' in 4 days';
+ btn.disabled=!!job;
+ btn.onclick=async()=>{btn.disabled=true;btn.textContent='Requesting schedule…';try{await post('schedule',{id:m.id,channel});await loadMedia()}catch(err){alert(err.message);await loadMedia()}};
+ meta.append(btn);
+}
+const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Delete from website? Cancel any social jobs separately before deleting.'))return;try{await api('delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id})});loadMedia()}catch(err){alert(err.message)}};item.append(thumb,meta,del);box.append(item)})}catch(err){$('mediaList').textContent=err.message}}
+window.addEventListener("pageshow",e=>{if(e.persisted){showDash(false);check()}});check();
+</script></body></html>
