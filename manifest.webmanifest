@@ -1,21 +1,35 @@
 {
- "id":"./",
- "name":"Asad Hayat Khan • Qawwali Lahore",
- "short_name":"Asad Qawwali",
- "description":"Watch live Qawwali, book a mehfil and manage performances.",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "theme_color":"#17351f",
- "background_color":"#17351f",
- "icons":[
-  {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png"},
-  {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png"},
-  {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
- ],
- "shortcuts":[
-  {"name":"Admin login","url":"./admin.html"},
-  {"name":"Live performances","url":"./#videos"},
-  {"name":"Book a mehfil","url":"./#booking"}
- ]
+  "id": "./admin.html",
+  "name": "Asad Hayat Khan \u2022 Admin",
+  "short_name": "Asad Admin",
+  "description": "Manage photos and performance videos and preview the public website.",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17351f",
+  "background_color": "#17351f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Website preview",
+      "url": "./admin.html#preview"
+    }
+  ]
 }
