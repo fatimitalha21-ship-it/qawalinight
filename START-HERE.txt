@@ -1,8 +1,1 @@
-GitHub Pages • main branch, repository root
-Public site: ./  |  Installable management page: ./admin.html
-Use GitHub accounts with repository write access. No shared password.
-Upload uniquely named public photos or videos to uploads/ with optional caption files from the app.
-Commit to main. Pages generates media.json using Jekyll. Keep .nojekyll absent.
-The app never requests a GitHub password or token. A repository writer can also change site code.
-GitHub browser uploads are limited to 25 MiB per file. Prefer MP4 (H.264/AAC).
-Publishing is complete after a successful Pages deployment. Social publishing is not connected.
+Public pages are served by GitHub Pages. Use admin.html for the installable uploader. Media Desk manages sessions and media in separate server storage. Never commit passwords or access keys. Existing repository uploads are still displayed.

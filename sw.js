@@ -1,5 +1,5 @@
 const root=new URL(self.registration.scope).pathname;
-const version='asad-public-v4:'+root;
+const version='asad-public-v5:'+root;
 const files=['/','/posts.js','/manifest.webmanifest','/favicon.svg','/icons/icon-180.png','/icons/icon-192.png','/icons/icon-512.png',...Array.from({length:9},(_,i)=>'/assets/images/performance-'+(i+1)+'.webp')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(path=>root+path.slice(1)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
